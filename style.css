@@ -1,118 +1,313 @@
-*{
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-body{
-font-family: "Poppins", sans-serif;
-}
-header{
-background-color: #424e61;
-color: white;
-width: 100%;
-padding: 20px;
-}
-.cabecalho-itens{
-max-width: 1980px;
-margin: 0 auto;
-display: flex;
-align-items: center;
-justify-content: center;
-}
-.cabecalho-imagem{
-width: 20%;
-display: flex;
-justify-content: flex-start;
-align-items: center;
-}
-.titulo_site{
-padding: 50px;
-text-align: center;
-width: 50%;
-font: 30px;
-}
-.sociais{
-display: flex;
-justify-content: flex-end;
-width: 25%;
-padding-right: 30px;
-}
-.banner1{
-display: flex;
-justify-content: center;
-width: 20%;
-}
-.estudante_titulo{
-text-align: center;
-
-}
-.estudante-nome{
-text-align: center;
-}
-.estudante-imagem{
-width: 120px;
-}
-.estudante-icone{
-width: 38px;
-padding: 4px 8px;
-}
-.estudante{
-background-image: background-color(#faae43);
-padding: 24px 0;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.estudante-div{
-text-align: center;
-padding: 24px 0;
-}
-.estudantes_todos{
-display: flex;
-justify-content: space-around;
-}
-.escola{
-background-image: linear-gradient(#40A2E3,#7FC2EF);
-color: white;
-display: flex;
-justify-content:center;
-padding: 24px 0;
-text-align:center;
-display:block;
-}
-.escola-titulo{
-padding: 50px;
-text-align: center;
-}
-.logo_rodape{
-height: 80px;
-padding: 12px 0;
-
+body {
+    font-family: "Poppins", sans-serif;
 }
 
-.link{
-color: #ffffff;
-text-decoration: none;
+header {
+    background-color: #424e61;
+    color: white;
+    width: 100%;
+    padding: 20px;
 }
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background-color: #333333;
+.cabecalho-itens {
+    max-width: 1980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-ul li {
-  float: left;
+.cabecalho-imagem {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
 }
 
-ul li a {
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
+.titulo_site {
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+    font-size: 30px;
 }
 
-ul li a:hover {
-  background-color: #111111;
+.sociais {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-right: 30px;
+}
+
+.sociais-icone {
+    width: 36px;
+    height: 36px;
+}
+
+.banner1 {
+    display: flex;
+    justify-content: center;
+    width: 20%;
+}
+
+/* Menu de navegação (modelo W3Schools: https://www.w3schools.com/css/css_navbar.asp) */
+ul.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #333;
+}
+
+ul.topnav li {
+    float: left;
+}
+
+ul.topnav li a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.topnav li a:hover:not(.active) {
+    background-color: #111;
+}
+
+ul.topnav li a.active {
+    background-color: #04AA6D;
+}
+
+.estudante {
+    background-color: #faae43;
+    padding: 24px 0;
+}
+
+.estudante_titulo {
+    text-align: center;
+}
+
+.estudantes_todos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 16px;
+}
+
+.estudante-div {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.estudante-div a {
+    text-decoration: none;
+}
+
+.estudante-imagem {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+}
+
+.estudante-nome {
+    text-align: center;
+}
+
+.estudante-icone {
+    width: 38px;
+    padding: 4px 8px;
+}
+
+.sobretema {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.sobretema h1 {
+    margin-bottom: 16px;
+}
+
+/* Certificados (certificados.html) */
+.certificados {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.certificados h1 {
+    margin-bottom: 16px;
+}
+
+.certificados-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.certificados-botao {
+    display: inline-block;
+    padding: 10px 20px;
+    color: white;
+    background-color: #333;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.certificados-botao:hover {
+    background-color: #04AA6D;
+}
+
+.certificados-pdf {
+    display: block;
+    width: 100%;
+    height: 85vh;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.escola {
+    background-image: linear-gradient(#40A2E3, #7FC2EF);
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.escola-titulo {
+    padding: 20px 0;
+    text-align: center;
+}
+
+.logo_rodape {
+    height: 80px;
+    padding: 12px 0;
+}
+
+.link {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+/* Jogo da Velha (jogo.html) */
+.jogo {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.jogo-titulo {
+    margin-bottom: 12px;
+}
+
+.jogo-opcoes {
+    margin-bottom: 12px;
+}
+
+.jogo-opcoes select {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 6px 10px;
+    border: 1px solid #424e61;
+    border-radius: 4px;
+}
+
+.jogo-status {
+    font-weight: 600;
+    min-height: 1.6em;
+    margin-bottom: 16px;
+}
+
+.jogo-tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 300px;
+    margin: 0 auto 16px;
+}
+
+.jogo-celula {
+    aspect-ratio: 1;
+    font-family: inherit;
+    font-size: 48px;
+    font-weight: 700;
+    color: #333;
+    background-color: #f1f1f1;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.jogo-celula:hover:not(:disabled) {
+    background-color: #ddd;
+}
+
+.jogo-celula:disabled {
+    cursor: default;
+}
+
+.jogo-celula.is-x {
+    color: #424e61;
+}
+
+.jogo-celula.is-o {
+    color: #d97a00;
+}
+
+.jogo-celula.is-vencedora {
+    background-color: #04AA6D;
+    color: white;
+}
+
+.jogo-placar {
+    margin-bottom: 16px;
+}
+
+.jogo-botao {
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 20px;
+    color: white;
+    background-color: #333;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.jogo-botao:hover {
+    background-color: #111;
+}
+
+/* Telas pequenas (celular) */
+@media screen and (max-width: 600px) {
+    .cabecalho-itens {
+        flex-direction: column;
+    }
+
+    .titulo_site {
+        padding: 10px 0;
+        font-size: 24px;
+    }
+
+    .sociais {
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    /* menu vira vertical no celular, como no exemplo responsivo da W3Schools */
+    ul.topnav li {
+        float: none;
+    }
 }

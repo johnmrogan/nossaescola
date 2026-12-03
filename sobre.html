@@ -4,50 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sobre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!--header é a parte do cabeçalho do site, é o topo da página-->
-<header class="cabecalho-itens">
-<img class="cabecalho-imagem" src="joao2.webp" alt="Logo da
-Página">
-<h1 class="titulo_site">Sobre mim</h1>
-<div class="sociais">
-<img class="sociais" src="whatsapp.png" alt="Logo do Whats da
-Escola">
-<img class="sociais" src="facebook.png" alt="Facebook da
-Escola">
-<img class="sociais" src="instagram.png" alt="instagram da
-Escola">
-</div>
+<header class="cabecalho-itens" data-header>
+    <img class="cabecalho-imagem" src="joao2.webp" alt="Logo da Página">
+    <h1 class="titulo_site">Sobre mim</h1>
+    <div class="sociais">
+        <img class="sociais-icone" src="whatsapp.png" alt="Logo do Whats da Escola">
+        <img class="sociais-icone" src="facebook.png" alt="Facebook da Escola">
+        <img class="sociais-icone" src="instagram.png" alt="instagram da Escola">
+    </div>
 </header>
 
-<ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="sobre.html">Sobre</a></li>
-    <li><a href="contato.html">Certificados</a></li>
-    <li><a href="jogo.html">Jogo</a></li>
-</ul>
+<nav>
+    <ul class="topnav">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="sobre.html" aria-current="page">Sobre</a></li>
+        <li><a href="certificados.html">Certificados</a></li>
+        <li><a href="jogo.html">Jogo</a></li>
+    </ul>
+</nav>
 
 <!--Conteudo-->
 <main>
-    <section class="sobretema">
+    <section class="sobretema" data-reveal>
         <h1>Um pouco</h1>
-     <p>Meu nome é João Henrique Leal, sou um aluno do desenvolvimento de sistemas, apaixonado por músicas, trilha, esportes, viajar e de estar na companhia das pessoas que eu amo </p>
+        <p>Meu nome é João Henrique Leal, sou um aluno do desenvolvimento de sistemas, apaixonado por músicas, trilha, esportes, viajar e de estar na companhia das pessoas que eu amo</p>
     </section>
 </main>
 
 
 <!--Seção rodapé é a parte final da paragrafo 3 da página-->
 <footer class="escola">
-<img class="logo_rodape" src="logo_nossa_escola.png" alt="Logo da Escola">
-<h2 class="escola-título">Mais informações entre em contato<a class="link"
-
-href="https://wa.me/5541999085991"> 41 99908.5991 </a></h2>
-<p></p>
-<p>©2026 | Curso de ADS | Todos os Direitos Reservados.
-Política de Privacidade | Proteção de dados | Encarregado de dados</p>
-<p> </p>
+    <img class="logo_rodape" src="logo_nossa_escola.png" alt="Logo da Escola">
+    <h2 class="escola-titulo">Mais informações entre em contato <a class="link" href="https://wa.me/5541999085991">41 99908.5991</a></h2>
+    <p></p>
+    <p>©<span data-year>2026</span> | Curso de ADS | Todos os Direitos Reservados.
+    Política de Privacidade | Proteção de dados | Encarregado de dados</p>
+    <p> </p>
 </footer>
+
+<script src="script.js"></script>
 </body>
 </html>

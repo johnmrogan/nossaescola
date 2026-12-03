@@ -319,6 +319,167 @@
     });
   }
 
+  /* ---------- Jogo da Velha (jogo.html) ---------- */
+  /*
+   * Só roda na página que tiver um elemento com data-jogo.
+   *   data-jogo             Área do jogo
+   *   data-celula="0..8"    As 9 casas do tabuleiro (botões)
+   *   data-jogo-status      Mensagem de quem é a vez / quem venceu
+   *   data-jogo-modo        Select: "computador" ou "dois" (2 jogadores)
+   *   data-jogo-reiniciar   Botão de nova partida
+   *   data-placar="X|O|empate"  Placar
+   */
+  function initJogo() {
+    const jogo = document.querySelector('[data-jogo]');
+    if (!jogo) return;
+
+    const celulas = [...jogo.querySelectorAll('[data-celula]')];
+    const statusEl = jogo.querySelector('[data-jogo-status]');
+    const modoEl = jogo.querySelector('[data-jogo-modo]');
+    const botaoReiniciar = jogo.querySelector('[data-jogo-reiniciar]');
+    if (celulas.length !== 9) return;
+
+    // Todas as combinações que vencem o jogo (linhas, colunas e diagonais)
+    const LINHAS = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6],
+    ];
+
+    const placar = { X: 0, O: 0, empate: 0 };
+    let tabuleiro = [];
+    let vez = 'X';
+    let fim = false;
+    let pensando = false; // true enquanto o computador escolhe a jogada
+    let timer = null;
+
+    const contraComputador = () => !modoEl || modoEl.value === 'computador';
+
+    const setStatus = (mensagem) => {
+      if (statusEl) statusEl.textContent = mensagem;
+    };
+
+    const verificarVencedor = (t) => {
+      for (const linha of LINHAS) {
+        const [a, b, c] = linha;
+        if (t[a] && t[a] === t[b] && t[a] === t[c]) return { jogador: t[a], linha };
+      }
+      return null;
+    };
+
+    const atualizarPlacar = () => {
+      Object.keys(placar).forEach((chave) => {
+        const el = jogo.querySelector(`[data-placar="${chave}"]`);
+        if (el) el.textContent = placar[chave];
+      });
+    };
+
+    const desenhar = () => {
+      celulas.forEach((celula, i) => {
+        const valor = tabuleiro[i];
+        celula.textContent = valor;
+        celula.disabled = fim || pensando || valor !== '';
+        celula.classList.toggle('is-x', valor === 'X');
+        celula.classList.toggle('is-o', valor === 'O');
+        celula.setAttribute('aria-label', `Casa ${i + 1}: ${valor || 'vazia'}`);
+      });
+    };
+
+    const mensagemDaVez = () => {
+      if (contraComputador()) return vez === 'X' ? 'Sua vez (X)' : 'Computador pensando...';
+      return `Vez do jogador ${vez}`;
+    };
+
+    // Jogada do computador: ganha se puder, senão bloqueia, senão centro, cantos ou qualquer casa livre
+    const jogadaComputador = () => {
+      const livres = tabuleiro.map((valor, i) => (valor ? -1 : i)).filter((i) => i !== -1);
+
+      for (const jogador of ['O', 'X']) {
+        for (const i of livres) {
+          const teste = [...tabuleiro];
+          teste[i] = jogador;
+          if (verificarVencedor(teste)) return i;
+        }
+      }
+      if (livres.includes(4)) return 4;
+
+      const cantos = [0, 2, 6, 8].filter((i) => livres.includes(i));
+      const opcoes = cantos.length ? cantos : livres;
+      return opcoes[Math.floor(Math.random() * opcoes.length)];
+    };
+
+    const jogar = (i) => {
+      if (fim || tabuleiro[i]) return;
+      tabuleiro[i] = vez;
+
+      const vencedor = verificarVencedor(tabuleiro);
+      if (vencedor) {
+        fim = true;
+        placar[vencedor.jogador] += 1;
+        vencedor.linha.forEach((indice) => celulas[indice].classList.add('is-vencedora'));
+        if (contraComputador()) {
+          setStatus(vencedor.jogador === 'X' ? 'Você venceu!' : 'O computador venceu!');
+        } else {
+          setStatus(`Jogador ${vencedor.jogador} venceu!`);
+        }
+      } else if (tabuleiro.every(Boolean)) {
+        fim = true;
+        placar.empate += 1;
+        setStatus('Deu velha! Empate.');
+      } else {
+        vez = vez === 'X' ? 'O' : 'X';
+        setStatus(mensagemDaVez());
+      }
+
+      atualizarPlacar();
+
+      if (!fim && contraComputador() && vez === 'O') {
+        pensando = true;
+        desenhar();
+        timer = setTimeout(() => {
+          pensando = false;
+          jogar(jogadaComputador());
+        }, 500);
+        return;
+      }
+      desenhar();
+    };
+
+    const novaPartida = () => {
+      clearTimeout(timer);
+      tabuleiro = Array(9).fill('');
+      vez = 'X';
+      fim = false;
+      pensando = false;
+      celulas.forEach((celula) => celula.classList.remove('is-vencedora'));
+      setStatus(mensagemDaVez());
+      desenhar();
+    };
+
+    celulas.forEach((celula) => {
+      celula.addEventListener('click', () => {
+        if (pensando) return;
+        jogar(Number(celula.dataset.celula));
+      });
+    });
+
+    if (botaoReiniciar) botaoReiniciar.addEventListener('click', novaPartida);
+
+    // Trocar o modo zera o placar e começa outra partida
+    if (modoEl) {
+      modoEl.addEventListener('change', () => {
+        placar.X = 0;
+        placar.O = 0;
+        placar.empate = 0;
+        atualizarPlacar();
+        novaPartida();
+      });
+    }
+
+    atualizarPlacar();
+    novaPartida();
+  }
+
   /* ---------- Inicialização ---------- */
   function init() {
     injectStyles();
@@ -331,6 +492,7 @@
     initAccordion();
     initContactForm();
     initYear();
+    initJogo();
   }
 
   if (document.readyState === 'loading') {
